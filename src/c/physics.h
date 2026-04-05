@@ -30,8 +30,8 @@ typedef struct Spring {
 } Spring;
 #define Spring(a, b, length, damping) ((Spring){(a), (b), (length), (damping)})
 
-void physics_tick(Particle *particles, size_t particles_len, Spring *springs,
-                  size_t springs_len, FPoint gravity);
+void physics_tick(Particle particles[], size_t particles_len, Spring springs[],
+                  size_t springs_len, FPoint gravity, FPoint bounds);
 
 uint16_t fpoint_dist(FPoint a, FPoint b);
 #endif

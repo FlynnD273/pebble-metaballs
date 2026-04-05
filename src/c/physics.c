@@ -26,8 +26,8 @@ uint16_t fpoint_dist(FPoint a, FPoint b) {
   return isqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
 }
 
-void physics_tick(Particle *particles, size_t particles_len, Spring *springs,
-                  size_t springs_len, FPoint gravity) {
+void physics_tick(Particle particles[], size_t particles_len, Spring springs[],
+                  size_t springs_len, FPoint gravity, FPoint bounds) {
   for (size_t i = 0; i < particles_len; i++) {
     Particle *p = &particles[i];
     if (p->mass == UINT16_MAX) {
@@ -35,7 +35,32 @@ void physics_tick(Particle *particles, size_t particles_len, Spring *springs,
     }
     p->vel = FAdd(p->vel, gravity);
     p->vel = FMult(p->vel, 12);
+    // if (p->vel.x > 8 * 16) {
+    //   p->vel.x = 8 * 16;
+    // } else if (p->vel.x < -8 * 16) {
+    //   p->vel.x = -8 * 16;
+    // }
+    // if (p->vel.y > 8 * 16) {
+    //   p->vel.y = 8 * 16;
+    // } else if (p->vel.y < -8 * 16) {
+    //   p->vel.y = -8 * 16;
+    // }
+
     p->pos = FAdd(p->pos, p->vel);
+    if (p->pos.x > bounds.x) {
+      p->pos.x = bounds.x - 16;
+      p->vel.x = -16;
+    } else if (p->pos.x < -bounds.x) {
+      p->pos.x = -bounds.x + 16;
+      p->vel.x = 16;
+    }
+    if (p->pos.y > bounds.y) {
+      p->pos.y = bounds.y - 16;
+      p->vel.y = -16;
+    } else if (p->pos.y < -bounds.y) {
+      p->pos.y = -bounds.y + 16;
+      p->vel.y = 16;
+    }
   }
 
   for (size_t i = 0; i < springs_len; i++) {
