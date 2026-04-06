@@ -2,6 +2,7 @@
 #define H_PHYICS
 #include <pebble.h>
 
+#define FRICTION 6
 #define ARR_LEN(arr) (sizeof(arr) / sizeof(arr[0]))
 
 typedef GPoint FPoint;
@@ -23,8 +24,8 @@ typedef struct Particle {
 #define Particle(pos, mass) ((Particle){(pos), FPoint(0, 0), (mass)})
 
 typedef struct Spring {
-  Particle *a;
-  Particle *b;
+  size_t a;
+  size_t b;
   uint16_t length;
   uint16_t damping;
 } Spring;

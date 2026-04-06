@@ -34,7 +34,7 @@ void physics_tick(Particle particles[], size_t particles_len, Spring springs[],
       continue;
     }
     p->vel = FAdd(p->vel, gravity);
-    p->vel = FMult(p->vel, 12);
+    p->vel = FMult(p->vel, FRICTION);
     // if (p->vel.x > 8 * 16) {
     //   p->vel.x = 8 * 16;
     // } else if (p->vel.x < -8 * 16) {
@@ -47,26 +47,26 @@ void physics_tick(Particle particles[], size_t particles_len, Spring springs[],
     // }
 
     p->pos = FAdd(p->pos, p->vel);
-    if (p->pos.x > bounds.x) {
-      p->pos.x = bounds.x - 16;
-      p->vel.x = -16;
-    } else if (p->pos.x < -bounds.x) {
-      p->pos.x = -bounds.x + 16;
-      p->vel.x = 16;
-    }
-    if (p->pos.y > bounds.y) {
-      p->pos.y = bounds.y - 16;
-      p->vel.y = -16;
-    } else if (p->pos.y < -bounds.y) {
-      p->pos.y = -bounds.y + 16;
-      p->vel.y = 16;
-    }
+    // if (p->pos.x > bounds.x) {
+    //   p->pos.x = bounds.x - 16;
+    //   p->vel.x = -16;
+    // } else if (p->pos.x < -bounds.x) {
+    //   p->pos.x = -bounds.x + 16;
+    //   p->vel.x = 16;
+    // }
+    // if (p->pos.y > bounds.y) {
+    //   p->pos.y = bounds.y - 16;
+    //   p->vel.y = -16;
+    // } else if (p->pos.y < -bounds.y) {
+    //   p->pos.y = -bounds.y + 16;
+    //   p->vel.y = 16;
+    // }
   }
 
   for (size_t i = 0; i < springs_len; i++) {
     Spring s = springs[i];
-    Particle *a = s.a;
-    Particle *b = s.b;
+    Particle *a = &particles[s.a];
+    Particle *b = &particles[s.b];
 
     uint16_t curr_dist = fpoint_dist(a->pos, b->pos);
     if (a->mass == UINT16_MAX) {
@@ -87,11 +87,11 @@ void physics_tick(Particle particles[], size_t particles_len, Spring springs[],
       a->vel = FAdd(a->vel, FMult(FMult(FMult(FSub(a->pos, b->pos),
                                               (curr_dist - s.length) / 16),
                                         s.damping),
-                                  b->mass / a->mass / 2));
+                                  b->mass * 16 / (a->mass + b->mass)));
       b->vel = FAdd(b->vel, FMult(FMult(FMult(FSub(a->pos, b->pos),
-                                              (s.length - curr_dist) / 16),
+                                              (curr_dist - s.length) / 16),
                                         s.damping),
-                                  a->mass / b->mass / 2));
+                                  a->mass * 16 / (a->mass + b->mass)));
     }
   }
 }
