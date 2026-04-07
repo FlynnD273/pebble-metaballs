@@ -1,6 +1,6 @@
 #include "physics.h"
 
-static uint16_t isqrt(uint16_t n) {
+uint32_t isqrt(uint32_t n) {
   if (n == 0) {
     return 0;
   }
@@ -23,7 +23,11 @@ static uint16_t isqrt(uint16_t n) {
 }
 
 uint16_t fpoint_dist(FPoint a, FPoint b) {
-  return isqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+  return isqrt(fpoint_dist_sqr(a, b));
+}
+
+uint32_t fpoint_dist_sqr(FPoint a, FPoint b) {
+  return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y);
 }
 
 void physics_tick(Particle particles[], size_t particles_len, Spring springs[],

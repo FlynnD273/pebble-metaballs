@@ -1,5 +1,5 @@
 {
-	"name": "Octobuddy",
+	"name": "Metaballs",
 	"author": "Flynn Duniho",
 	"version": "1.0.0",
 	"keywords": [
@@ -7,8 +7,8 @@
 	],
 	"dependencies": {},
 	"pebble": {
-		"displayName": "Octobuddy",
-		"uuid": "b09256ed-c0a2-4cb9-bca3-d2c2ddf68548",
+		"displayName": "Metaballs",
+		"uuid": "391497df-7fcd-4f26-be30-e74bd41a4f90",
 		"sdkVersion": "3",
 		"enableMultiJS": true,
 		"targetPlatforms": [

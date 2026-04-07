@@ -2,14 +2,16 @@
 #define H_PHYICS
 #include <pebble.h>
 
-#define FRICTION 6
+#define FRICTION 12
 #define ARR_LEN(arr) (sizeof(arr) / sizeof(arr[0]))
 
 typedef GPoint FPoint;
 
 #define F2GPoint(point, bounds)                                                \
   (GPoint(point.x / 16 + bounds.size.w / 2, point.y / 16 + bounds.size.h / 2))
-// #define G2FPoint(point) (FPoint(point.x * 16, point.y * 16))
+#define G2FPoint(point, bounds)                                                \
+  (FPoint((point.x - bounds.size.w / 2) * 16,                                  \
+          (point.y - bounds.size.h / 2) * 16))
 #define FPoint(x, y) ((FPoint){(x), (y)})
 #define FAdd(a, b) (FPoint(a.x + b.x, a.y + b.y))
 #define FSub(a, b) (FPoint(a.x - b.x, a.y - b.y))
@@ -35,4 +37,7 @@ void physics_tick(Particle particles[], size_t particles_len, Spring springs[],
                   size_t springs_len, FPoint gravity, FPoint bounds);
 
 uint16_t fpoint_dist(FPoint a, FPoint b);
+uint32_t fpoint_dist_sqr(FPoint a, FPoint b);
+
+uint32_t isqrt(uint32_t n);
 #endif
