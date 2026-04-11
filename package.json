@@ -25,7 +25,14 @@
 		},
 		"messageKeys": [],
 		"resources": {
-			"media": []
+			"media": [
+				{
+					"file": "icon.png",
+					"menuIcon": true,
+					"name": "MENU_ICON",
+					"type": "bitmap"
+				}
+			]
 		}
 	}
 }

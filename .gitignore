@@ -3,3 +3,4 @@ node_modules
 build
 .lock*
 *.blend[0-9]
+Renders
